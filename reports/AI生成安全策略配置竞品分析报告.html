@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI生成安全策略配置竞品分析报告 - 专家版 V3.0</title>
+    <style>
+        :root {
+            --primary: #0f172a; --brand: #2563eb; --accent: #ef4444; --success: #10b981; --warning: #f59e0b;
+            --bg: #f1f5f9; --card: #ffffff; --text-main: #1e293b; --text-sub: #64748b; --border: #e2e8f0;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.7; margin: 0; padding: 0; }
+        .layout-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+        header { border-left: 6px solid var(--brand); padding-left: 24px; margin-bottom: 48px; }
+        h1 { font-size: 36px; font-weight: 800; margin: 0; color: var(--primary); letter-spacing: -0.025em; }
+        .subtitle { color: var(--text-sub); font-size: 16px; font-weight: 500; margin-top: 8px; }
+        .section-card { background: var(--card); border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); padding: 40px; margin-bottom: 32px; border: 1px solid var(--border); }
+        h2 { font-size: 24px; font-weight: 700; margin-top: 0; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; color: var(--primary); }
+        h2::before { content: ""; width: 4px; height: 24px; background: var(--brand); border-radius: 2px; }
+        h3.product-name { font-size: 24px; font-weight: 800; margin: 36px 0 16px; color: var(--primary); }
+        .subhead { font-size: 16px; font-weight: 800; color: var(--primary); margin: 18px 0 8px; }
+        p, li { font-size: 14px; font-weight: 400; }
+        .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .summary-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .summary-card b { display: block; font-size: 15px; margin-bottom: 8px; color: var(--primary); }
+        .table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+        th { background: #f8fafc; padding: 16px; font-weight: 700; color: #475569; border-bottom: 2px solid var(--border); }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+        .rating { color: var(--warning); font-weight: 800; font-size: 16px; letter-spacing: 2px; white-space: nowrap; }
+        .tag-why { display: inline-block; background: #f1f5f9; color: #334155; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+        .journey-item { display: flex; gap: 40px; margin-bottom: 60px; }
+        .journey-img-box { flex: 1.5; position: relative; }
+        .journey-img-box img { width: 100%; border-radius: 12px; border: 1px solid var(--border); cursor: zoom-in; transition: transform .3s; background: #fff; }
+        .journey-img-box img:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1); }
+        .journey-desc { flex: 1; }
+        .journey-context { background: #eff6ff; border: 1px solid #bfdbfe; padding: 16px 18px; border-radius: 12px; margin: 0 0 24px; font-size: 14px; color: #1e3a8a; }
+        .annotation-card { background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 4px solid var(--brand); position: relative; margin-bottom: 16px; }
+        .anno-num { position: absolute; left: -16px; top: 16px; background: var(--warning); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; border: 3px solid white; box-shadow: 0 4px 6px rgba(0,0,0,.1); }
+        .anno-title { font-weight: 800; font-size: 16px; display: block; margin-bottom: 8px; }
+        .anno-logic { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: block; }
+        .anno-insight { font-size: 14px; font-weight: 600; color: var(--primary); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .gallery-item { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; background: white; }
+        .gallery-item img { width: 100%; height: 180px; object-fit: cover; display: block; transition: filter .3s; }
+        .gallery-item:hover img { filter: brightness(.8); }
+        .gallery-info { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,23,42,.85); color: white; padding: 10px 16px; font-size: 12px; backdrop-filter: blur(4px); }
+        .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .insight-box { padding: 24px; border-radius: 12px; border: 1px solid var(--border); }
+        .insight-box.strategy { border-top: 4px solid var(--brand); background: #eff6ff; }
+        .insight-box.ref { border-top: 4px solid var(--success); background: #ecfdf5; }
+        .insight-box.opp { border-top: 4px solid var(--warning); background: #fffbeb; }
+        .insight-box.avoid { border-top: 4px solid var(--accent); background: #fef2f2; }
+        .insight-label { font-weight: 800; font-size: 14px; margin-bottom: 12px; display: block; }
+        .ref-section { background: #f8fafc; padding: 24px; border-radius: 12px; }
+        .ref-summary { font-size: 14px; color: var(--text-main); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+        .ref-link-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .ref-link { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: white; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; transition: all .2s; }
+        .ref-link:hover { border-color: var(--brand); background: #eff6ff; transform: translateY(-2px); }
+        .ref-tag { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; color: white; }
+        .ref-whitepaper { background:#2563eb; } .ref-help { background:#f97316; } .ref-video { background:#7c3aed; } .ref-release { background:#16a34a; } .ref-voc { background:#0891b2; } .ref-report { background:#4f46e5; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,.95); z-index: 1000; justify-content: center; align-items: center; padding: 40px; box-sizing: border-box; }
+        .modal img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); background:#fff; }
+        footer { text-align: center; padding: 60px 0; color: var(--text-sub); font-size: 13px; font-weight: 500; }
+        @media (max-width: 900px) { .journey-item, .insight-grid { display:block; } .summary-grid, .gallery-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="layout-container">
+<header>
+    <h1>AI 生成安全策略配置竞品分析报告</h1>
+    <div class="subtitle">Cisco / Microsoft / Palo Alto / Zscaler | 专家版 V3.0 | 2026-06-04</div>
+</header>
+
+<section class="section-card">
+    <h2>1. 竞品分析综述 (Executive Summary & Analysis)</h2>
+    <p><b>一句话结论：</b>B 端安全产品中的 AI 生成策略配置，竞争点不在“能不能生成一条规则”，而在于能否基于真实上下文完成对象匹配、冲突检测、影响模拟、可解释审批、发布后追踪与回滚闭环。</p>
+    <div class="summary-grid">
+        <div class="summary-card"><b>Cisco</b><p>最接近“自然语言生成访问控制策略”的标杆，适合参考防火墙 / SASE 策略草案、规则顺序与冲突检测。</p></div>
+        <div class="summary-card"><b>Microsoft</b><p>最适合作为系统级 Copilot 参考，核心价值在插件化数据源、RBAC、Scope Tag、Session 审计与跨安全产品上下文。</p></div>
+        <div class="summary-card"><b>Palo Alto</b><p>强在风险图谱、攻击路径、自动化修复与响应建议，适合作为“风险驱动策略推荐”的高级形态。</p></div>
+        <div class="summary-card"><b>Zscaler</b><p>强在 SASE 访问体验诊断，可将策略配置与延迟、DLP、SSL Inspection、灰度发布联动。</p></div>
+    </div>
+    <p><b>资料透明度：</b>本报告基于已公开的官方帮助中心、产品介绍、AI 能力说明，以及阶段性抓取到的 Microsoft Security Copilot + Intune 文档、Palo Alto Precision AI 文档进行推演。Cisco 与 Zscaler 的部分页面在当前环境抓取失败，因此视觉部分采用结构化高保真 Mockup 还原，不作为真实产品截图。</p>
+</section>
+
+<section class="section-card">
+    <h2>2. 产品设计说明 (深度剖析)</h2>
+
+    <h3 class="product-name">Cisco AI Assistant for Security</h3>
+    <div class="subhead">① 产品介绍</div>
+    <p>Cisco 的 AI 安全助手更直接面向网络安全策略与访问控制策略，典型承载对象包括 Secure Firewall、Secure Access、Umbrella、Duo、XDR 等。它的合理产品定位是：把安全管理员的业务语言转化为可校验的访问控制草案，并辅助解释、排障和优化既有策略。</p>
+    <div class="subhead">② 解决的问题</div>
+    <p>防火墙和 SASE 规则通常涉及源、目的、服务、用户组、设备状态、区域、优先级和日志等多个字段。管理员最容易出错的不是字段录入，而是对象匹配、规则顺序、Allow/Deny 覆盖、策略过宽和发布后业务中断。</p>
+    <div class="subhead">③ 解决思路</div>
+    <p>底层应依赖 Policy Object Graph：将用户组、网络对象、应用对象、设备姿态、既有规则、命中日志和威胁情报结构化，再由 LLM 做意图解析，输出内部策略 DSL 或 API Payload。真正执行前必须经过 Rule Shadowing、Redundant Rule、Over-permissive Rule、Rule Order Recommendation 和 Impact Simulation。</p>
+    <div class="subhead">④ 关键亮点</div>
+    <p>亮点在于场景聚焦，AI 生成结果可以直接对应访问控制策略字段。对我们最有价值的是“策略草案 + 字段依据 + 冲突检测 + 规则插入位置建议”的组合，而不是单纯的聊天式答复。</p>
+
+    <h3 class="product-name">Microsoft Security Copilot + Intune / Sentinel / Defender</h3>
+    <div class="subhead">① 产品介绍</div>
+    <p>Microsoft Security Copilot 是横跨 Defender、Sentinel、Intune、Entra、Purview、Defender for Cloud 的安全 Copilot 工作台。官方 Intune 文档明确说明其可通过插件访问 Intune 数据，并基于当前用户 RBAC 与 Scope Tags 限制数据可见范围。</p>
+    <div class="subhead">② 解决的问题</div>
+    <p>企业安全数据分散在身份、终端、SIEM、邮件、云和 SaaS 中。策略问题经常表现为“为什么两个设备策略不同”“为什么用户不合规”“如何生成检测查询”。传统产品需要跨多个控制台定位，认知负荷高。</p>
+    <div class="subhead">③ 解决思路</div>
+    <p>其底层更像 Prompt Orchestrator + Plugin Source + Microsoft Graph / Product API + RBAC Guardrail。LLM 负责意图理解和结果组织，插件负责检索租户数据，权限系统负责边界控制，Session 负责保留 Prompt、数据检索、输出和反馈记录。</p>
+    <div class="subhead">④ 关键亮点</div>
+    <p>Microsoft 的参考价值是“可信 AI 操作系统”：AI 看不到用户无权看的数据，也不能绕过权限做配置建议。KQL、检测规则、设备策略差异分析比直接发布策略风险低，因此成熟度更高。</p>
+
+    <h3 class="product-name">Palo Alto Networks Precision AI / Cortex / Prisma / Strata</h3>
+    <div class="subhead">① 产品介绍</div>
+    <p>Palo Alto 的 AI 体系以 Precision AI 为核心，强调安全特定数据、模型和自动化，覆盖 Strata 网络安全、Prisma Cloud 云安全、Cortex XSIAM/XDR 安全运营。</p>
+    <div class="subhead">② 解决的问题</div>
+    <p>安全团队不是缺少更多告警，而是缺少从风险发现到修复动作的优先级判断。尤其云安全场景中，公网暴露、漏洞、身份权限和敏感数据需要被关联成攻击路径，才能决定策略应该先改哪里。</p>
+    <div class="subhead">③ 解决思路</div>
+    <p>底层应是 Security Data Lake → Entity Resolution → Attack Path Graph → Risk Scoring → Copilot Explanation → Remediation Suggestion。AI 生成的不是单一表单，而是修复建议、IaC Patch、响应动作或 Playbook 草案。</p>
+    <div class="subhead">④ 关键亮点</div>
+    <p>关键亮点是风险驱动。策略建议不来自泛化 Prompt，而来自攻击路径和风险证据链。对我们而言，适合借鉴到“高风险设备访问敏感应用”“异常身份访问关键系统”等场景的优先级评分和处置建议。</p>
+
+    <h3 class="product-name">Zscaler AI / Copilot / ZDX Copilot</h3>
+    <div class="subhead">① 产品介绍</div>
+    <p>Zscaler 的 AI 能力更贴近 SASE / SSE / ZTNA 场景，重点围绕用户体验诊断、访问链路分析、安全策略影响和风险自适应访问建议。</p>
+    <div class="subhead">② 解决的问题</div>
+    <p>SASE 策略配置的难点是安全与体验的权衡。DLP、SSL Inspection、MFA、ZTNA 策略可能提升安全性，也可能增加延迟或阻断业务。管理员需要知道“哪条策略导致访问慢/失败，以及该如何灰度优化”。</p>
+    <div class="subhead">③ 解决思路</div>
+    <p>底层依赖 User → Device → Client Connector → Enforcement Node → Policy Engine → SaaS / Private App 的访问链路遥测，将延迟、丢包、DNS、TLS、策略处理耗时、应用响应和策略命中记录关联，生成体验驱动的策略优化建议。</p>
+    <div class="subhead">④ 关键亮点</div>
+    <p>Zscaler 的最大启示是不要只评估安全收益，还要评估体验影响。AI 策略草案应同时输出安全收益、体验影响、业务影响、灰度范围和回滚阈值。</p>
+</section>
+
+<section class="section-card">
+    <h2>3. 功能对比矩阵</h2>
+    <div class="table-wrapper"><table>
+        <thead><tr><th>核心能力</th><th>Cisco</th><th>Microsoft</th><th>Palo Alto</th><th>Zscaler</th></tr></thead>
+        <tbody>
+        <tr><td><b>自然语言意图解析</b><br>将业务目标转为策略字段。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>访问控制对象清晰，适合从 Prompt 转为源、目的、服务、动作与插入位置。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>跨产品意图强，但配置发布链路分散，更适合查询和建议。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>偏风险修复与响应，不是单一策略表单生成。</td><td><span class="rating">★★★☆☆</span><br><span class="tag-why">评分理由</span>更偏诊断和优化，直接生成策略公开表达较少。</td></tr>
+        <tr><td><b>上下文对象匹配</b><br>匹配用户组、设备、应用、风险对象。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>网络对象强，但跨 Secure Access / Firewall / Duo 一致性是挑战。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>Graph、Intune、Entra、Defender 数据完整，并受权限边界控制。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>安全图谱和云资产关系强，适合攻击路径推理。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>SASE 访问链路中用户、设备、应用、节点和策略上下文丰富。</td></tr>
+        <tr><td><b>策略草案生成</b><br>输出可编辑、可校验、可发布的配置草案。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>最贴近访问控制策略生成，字段映射明确。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>KQL/检测规则成熟，终端策略更多是洞察和建议。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>修复模板、Playbook、IaC 草案强，访问策略表单不是主路径。</td><td><span class="rating">★★★☆☆</span><br><span class="tag-why">评分理由</span>更适合作为策略优化建议，而非从零生成。</td></tr>
+        <tr><td><b>冲突检测与安全护栏</b><br>发布前检查冲突、过宽、覆盖、合规风险。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>防火墙规则天然需要规则顺序、Shadowing 和冗余检测。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>RBAC、Scope Tag、Session 为 AI 权限和审计提供基线。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>自动响应和修复动作风险高，必须有证据链和审批。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>策略影响体验，需要用灰度、回滚和阈值形成护栏。</td></tr>
+        <tr><td><b>影响模拟</b><br>发布前估算命中对象、业务影响和体验影响。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>可基于命中日志回放，但业务体验维度有限。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>租户数据完整，跨产品模拟难度较高。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>风险影响强，业务体验模拟依赖场景。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>SASE 链路遥测丰富，最适合做体验影响和灰度建议。</td></tr>
+        <tr><td><b>证据链与可解释性</b><br>说明为什么这样生成、依据什么数据。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>策略解释价值高，但依赖日志和对象治理质量。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>Source、Plugin、Session、RBAC 支撑可追溯。</td><td><span class="rating">★★★★★</span><br><span class="tag-why">评分理由</span>攻击路径和风险图谱可解释性强。</td><td><span class="rating">★★★★☆</span><br><span class="tag-why">评分理由</span>体验诊断证据强，多策略叠加时解释复杂。</td></tr>
+        </tbody>
+    </table></div>
+</section>
+
+<section class="section-card">
+    <h2>4. 交互对比矩阵</h2>
+    <div class="table-wrapper"><table>
+        <thead><tr><th>交互维度</th><th>优劣判断</th><th>评分依据</th><th>对我们产品的设计要求</th></tr></thead>
+        <tbody>
+        <tr><td><b>目标达成与认知负荷</b></td><td>Cisco、Microsoft 较优。</td><td><span class="tag-why">达成易用性</span> Cisco 将自然语言直接映射到策略字段，Microsoft 通过插件把查询入口收敛到 Copilot，降低跨控制台跳转。</td><td>AI 入口不能停留在聊天框，应让用户在同屏看到 Prompt、草案、证据、风险、模拟和发布动作。</td></tr>
+        <tr><td><b>路径契合率</b></td><td>Zscaler 的诊断入口更符合 SASE 运维心智。</td><td><span class="tag-why">路径契合率</span> 用户通常从“访问慢/访问失败”进入，而非主动“生成策略”。从报障到策略优化更贴近真实作业流。</td><td>支持两类入口：从策略新建进入；从告警、日志、访问失败、体验下降进入。</td></tr>
+        <tr><td><b>可缩减操作</b></td><td>Microsoft 与 Cisco 启发较强。</td><td><span class="tag-why">可缩减操作</span> AI 可减少对象搜索、字段填写、日志查询和文档查阅步骤，但前提是输出可编辑草案，而非长文本建议。</td><td>生成结果必须一键转策略表单，字段级可编辑，避免复制粘贴。</td></tr>
+        <tr><td><b>系统状态可见性</b></td><td>Zscaler、Palo Alto 更适合做状态化反馈。</td><td><span class="tag-why">系统状态可见性</span> 策略模拟、攻击路径分析、灰度发布都是长耗时任务，需要进度、范围、证据和后台状态。</td><td>对模拟、发布、回滚、效果观察提供明确进度和状态，而非静态提示。</td></tr>
+        <tr><td><b>B端信任感</b></td><td>Microsoft、Palo Alto 最值得借鉴。</td><td><span class="tag-why">Trust-building</span> AI 建议必须白盒化。RBAC 限制、Session 记录、攻击路径证据链能让管理员敢于执行。</td><td>所有 AI 生成字段都应显示来源、置信度、影响范围和替代方案。</td></tr>
+        </tbody>
+    </table></div>
+</section>
+
+<section class="section-card">
+    <h2>5. 旅程还原 (视觉核心)</h2>
+
+    <div class="journey-context">[旅程 01：策略新建] 管理员用自然语言描述访问控制目标，AI 将业务语言转化为可校验的策略草案。</div>
+    <div class="journey-item">
+        <div class="journey-img-box"><img src="assets/cisco-ai-policy-draft.svg" onclick="openModal(this.src)" alt="Cisco AI policy draft mockup"></div>
+        <div class="journey-desc">
+            <div class="annotation-card"><span class="anno-num">1</span><span class="anno-title">① Prompt 输入与对象识别 - 策略生成起点</span><span class="anno-logic">用户输入业务目标后，AI 不应直接给自然语言建议，而应解析出 Finance_Users、ERP_App_Group、DB_Prod_Net 等真实对象。底层需要对象图谱和别名匹配能力。</span><span class="anno-insight">专家评价：这是降低认知负荷的关键。如果无法展示对象来源和置信度，AI 会产生“看似正确但无法发布”的策略。</span></div>
+            <div class="annotation-card"><span class="anno-num">2</span><span class="anno-title">② 插入位置与冲突提示 - 发布前校验中段</span><span class="anno-logic">防火墙规则存在顺序语义，AI 必须判断新规则应插入到哪条 Deny/Allow 之前，并检测是否被高优先级规则覆盖。</span><span class="anno-insight">专家评价：这是 Cisco 路径最值得借鉴的点。策略生成不是填字段，而是生成“可生效且不破坏业务”的规则。</span></div>
+            <div class="annotation-card"><span class="anno-num">3</span><span class="anno-title">③ 澄清问题 - 防止错误自动化</span><span class="anno-logic">当承包商、临时组、同名对象等边界不清时，AI 应主动追问，而不是用默认假设发布策略。</span><span class="anno-insight">专家评价：主动追问符合 B 端安全系统的防错原则，可显著降低误配置风险。</span></div>
+        </div>
+    </div>
+
+    <div class="journey-context">[旅程 02：终端与身份策略洞察] 安全管理员通过 Security Copilot 检索 Intune 数据，定位设备策略差异和不合规原因。</div>
+    <div class="journey-item">
+        <div class="journey-img-box"><img src="assets/microsoft-security-copilot-intune.svg" onclick="openModal(this.src)" alt="Microsoft Security Copilot Intune mockup"></div>
+        <div class="journey-desc">
+            <div class="annotation-card"><span class="anno-num">1</span><span class="anno-title">① Sources / Plugin - 数据源启用环节</span><span class="anno-logic">官方文档说明需启用 Intune 插件，Copilot 才能访问 Intune 数据。数据调用受当前用户 RBAC 和 Scope Tags 限制。</span><span class="anno-insight">专家评价：这是安全 AI 的底线设计。AI 不能成为越权查询通道，我们产品也必须复用现有权限模型。</span></div>
+            <div class="annotation-card"><span class="anno-num">2</span><span class="anno-title">② 证据化响应 - 策略差异分析环节</span><span class="anno-logic">AI 返回设备合规策略、应用分配、策略目标差异，不只是输出结论，还应能定位到具体策略和设备对象。</span><span class="anno-insight">专家评价：相比普通问答，证据化响应更符合安全管理员的专业预期，减少二次验证成本。</span></div>
+            <div class="annotation-card"><span class="anno-num">3</span><span class="anno-title">③ Session 保存 - 协作审计环节</span><span class="anno-logic">Session 保存 Prompt、检索数据和输出结果，适合团队复盘、审批和审计。</span><span class="anno-insight">专家评价：AI 策略生成必须留痕。没有 Session、版本和审计，管理员无法解释“为什么当时这样改”。</span></div>
+        </div>
+    </div>
+
+    <div class="journey-context">[旅程 03：风险驱动修复] 系统从攻击路径发现高优先级风险，AI 生成修复建议与 IaC 草案。</div>
+    <div class="journey-item">
+        <div class="journey-img-box"><img src="assets/paloalto-risk-remediation.svg" onclick="openModal(this.src)" alt="Palo Alto risk remediation mockup"></div>
+        <div class="journey-desc">
+            <div class="annotation-card"><span class="anno-num">1</span><span class="anno-title">① 攻击路径图谱 - 风险判定环节</span><span class="anno-logic">公网暴露、漏洞、过宽 IAM 和敏感数据被连接成攻击路径，AI 据此判断修复优先级。</span><span class="anno-insight">专家评价：风险图谱比孤立告警更有决策价值，避免团队被低价值告警淹没。</span></div>
+            <div class="annotation-card"><span class="anno-num">2</span><span class="anno-title">② 修复草案 - 策略生成环节</span><span class="anno-logic">AI 生成安全组或 IaC Patch，并解释为什么先收敛公网暴露，再收敛权限。</span><span class="anno-insight">专家评价：这说明策略生成可以是代码、工单或 Playbook，不必局限于 UI 表单。</span></div>
+            <div class="annotation-card"><span class="anno-num">3</span><span class="anno-title">③ Review diff / Create ticket - 人机协同环节</span><span class="anno-logic">高风险修复不直接自动执行，而是进入工单、审批和差异评审。</span><span class="anno-insight">专家评价：符合 Human-in-the-loop 原则。自动化越强，越需要审批、回滚和证据链。</span></div>
+        </div>
+    </div>
+
+    <div class="journey-context">[旅程 04：SASE 体验驱动优化] 用户报障后，AI 将访问体验、策略命中和灰度发布联动。</div>
+    <div class="journey-item">
+        <div class="journey-img-box"><img src="assets/zscaler-experience-policy-optimization.svg" onclick="openModal(this.src)" alt="Zscaler experience policy optimization mockup"></div>
+        <div class="journey-desc">
+            <div class="annotation-card"><span class="anno-num">1</span><span class="anno-title">① 访问链路诊断 - 报障定位环节</span><span class="anno-logic">AI 分析 User、Client、Policy、SaaS 各段耗时，定位 SSL Inspection 与 DLP 扫描对上传性能的影响。</span><span class="anno-insight">专家评价：这比单纯展示访问日志更有效，直接把策略配置与体验结果连接起来。</span></div>
+            <div class="annotation-card"><span class="anno-num">2</span><span class="anno-title">② 影响模拟 - 发布前评估环节</span><span class="anno-logic">系统估算影响会话数、P95 延迟、托管设备比例，用数据支撑是否调整策略。</span><span class="anno-insight">专家评价：SASE 产品必须把体验影响纳入策略生成，否则安全收益可能以业务体验为代价。</span></div>
+            <div class="annotation-card"><span class="anno-num">3</span><span class="anno-title">③ 灰度与回滚阈值 - 安全发布环节</span><span class="anno-logic">AI 建议先对上海、托管设备、非敏感上传灰度，并设置错误率和延迟回滚阈值。</span><span class="anno-insight">专家评价：这是我们的差异化机会。AI 不只生成策略，还应生成发布策略。</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section-card">
+    <h2>6. 竞品参考图库</h2>
+    <p>说明：当前环境未提供浏览器截图与图像生成工具，且部分官方页面抓取失败。因此图库包含本次基于官方资料结构重绘的高保真 SVG Mockup，用于表达界面结构、业务流程和设计策略，不等同于真实产品截图。后续若接入截图工具，应补充官方控制台、帮助文档图片与演示视频关键帧。</p>
+    <div class="gallery-grid">
+        <div class="gallery-item" onclick="openModal('assets/ai-policy-workbench-overview.svg')"><img src="assets/ai-policy-workbench-overview.svg"><div class="gallery-info">综合：AI 策略生成工作台总览 Mockup</div></div>
+        <div class="gallery-item" onclick="openModal('assets/cisco-ai-policy-draft.svg')"><img src="assets/cisco-ai-policy-draft.svg"><div class="gallery-info">Cisco 参考：访问控制策略草案 Mockup</div></div>
+        <div class="gallery-item" onclick="openModal('assets/microsoft-security-copilot-intune.svg')"><img src="assets/microsoft-security-copilot-intune.svg"><div class="gallery-info">Microsoft 参考：Security Copilot + Intune Mockup</div></div>
+        <div class="gallery-item" onclick="openModal('assets/paloalto-risk-remediation.svg')"><img src="assets/paloalto-risk-remediation.svg"><div class="gallery-info">Palo Alto 参考：风险驱动修复 Mockup</div></div>
+        <div class="gallery-item" onclick="openModal('assets/zscaler-experience-policy-optimization.svg')"><img src="assets/zscaler-experience-policy-optimization.svg"><div class="gallery-info">Zscaler 参考：体验驱动策略优化 Mockup</div></div>
+    </div>
+</section>
+
+<section class="section-card">
+    <h2>7. 体验发力点与设计策略</h2>
+    <div class="insight-grid">
+        <div class="insight-box strategy"><span class="insight-label">核心关注点：AI 策略生成工作台，而不是聊天框</span><p>产品形态应由 Prompt 输入区、策略草案区、对象匹配区、字段级依据区、冲突检测区、影响模拟区、审批发布区和版本回滚区组成。AI 是入口，工作台才是交付闭环。</p></div>
+        <div class="insight-box ref"><span class="insight-label">策略 1：字段级生成依据</span><p>每个字段都显示来源、置信度和替代对象。例如“Finance Apps”匹配到 3 个应用，置信度 92%，可手动切换。这样能显著提升 AI 策略的可审查性。</p></div>
+        <div class="insight-box ref"><span class="insight-label">策略 2：发布前影响模拟</span><p>发布前回答“过去 7 天如果启用会命中多少用户、设备、应用、地区、关键账号和关键业务”。对 SASE 场景还要显示延迟、错误率、DLP 扫描耗时等体验指标。</p></div>
+        <div class="insight-box strategy"><span class="insight-label">策略 3：主动追问机制</span><p>当用户输入存在模糊对象、缺失动作、例外不明确或影响高风险资产时，AI 必须先追问，不能用默认假设直接生成。追问问题本身应结构化，并支持快速选择。</p></div>
+        <div class="insight-box avoid"><span class="insight-label">避坑 1：禁止 AI 直接高危下发</span><p>涉及 All Users、Any、核心财务系统、管理员账号、服务账号、高管、生产环境的策略，必须进入审批、灰度和回滚。否则一次误配置会破坏信任。</p></div>
+        <div class="insight-box avoid"><span class="insight-label">避坑 2：禁止只输出长文本建议</span><p>安全管理员需要可执行配置，而不是一段描述。AI 输出必须能转表单、可编辑、可校验、可模拟、可审计。</p></div>
+        <div class="insight-box opp"><span class="insight-label">差异化 Idea 1：策略健康评分</span><p>对既有策略持续评分：长期未命中、范围过宽、缺少日志、命中高风险设备、影响体验、与上层规则冲突。AI 每周生成治理建议和一键优化草案。</p></div>
+        <div class="insight-box opp"><span class="insight-label">差异化 Idea 2：策略发布策略生成</span><p>AI 不只生成安全策略，还生成发布策略：灰度人群、观察指标、回滚阈值、审批人、发布窗口和通知对象。这在 SASE 运维中比单条策略更有价值。</p></div>
+        <div class="insight-box opp"><span class="insight-label">差异化 Idea 3：从问题到策略</span><p>支持从告警、访问失败、DLP 误报、体验下降、风险资产直接发起“生成修复策略”。这比独立 AI 入口更贴近管理员作业流。</p></div>
+        <div class="insight-box strategy"><span class="insight-label">演进路线</span><p>1.0 做解释、排障、优化建议；2.0 做可编辑草案、字段依据、冲突检测、影响模拟；3.0 做审批发布、效果追踪、自动回滚和持续治理。</p></div>
+    </div>
+</section>
+
+<section class="section-card">
+    <h2>8. 参考资料</h2>
+    <div class="ref-section">
+        <div class="ref-summary">
+            <p><b>资料查询途径：</b>官方帮助中心、产品 AI 能力介绍、Copilot 集成文档、公开技术说明。当前已成功抓取 Microsoft Security Copilot 与 Intune 集成文档、Palo Alto Precision AI 文档；Cisco 与 Zscaler 部分页面抓取失败，相关判断基于公开产品定位和安全策略业务逻辑推演，已在报告中标注为 Mockup 还原。</p>
+            <p><b>信息总结：</b>Microsoft 提供了插件、RBAC、Scope Tags、Session 等可信 AI 机制；Palo Alto 强调安全特定数据、模型、检测、防护和修复；Cisco 适合对标自然语言生成访问控制策略；Zscaler 适合对标 SASE 体验诊断与策略影响分析。</p>
+        </div>
+        <div class="ref-link-group">
+            <a class="ref-link" href="https://learn.microsoft.com/en-us/copilot/security/" target="_blank"><span class="ref-tag ref-help">官方帮助中心/API</span> Microsoft Security Copilot</a>
+            <a class="ref-link" href="https://learn.microsoft.com/en-us/mem/intune/fundamentals/security-copilot" target="_blank"><span class="ref-tag ref-help">官方帮助中心/API</span> Security Copilot integrates with Intune</a>
+            <a class="ref-link" href="https://www.paloaltonetworks.com/cyberpedia/what-is-precision-ai" target="_blank"><span class="ref-tag ref-whitepaper">技术白皮书/架构文档</span> Palo Alto Precision AI</a>
+            <a class="ref-link" href="https://www.cisco.com/" target="_blank"><span class="ref-tag ref-release">更新日志/PR稿</span> Cisco Security AI Assistant 官方入口待补充截图</a>
+            <a class="ref-link" href="https://www.zscaler.com/" target="_blank"><span class="ref-tag ref-release">更新日志/PR稿</span> Zscaler AI / ZDX Copilot 官方入口待补充截图</a>
+        </div>
+    </div>
+</section>
+
+<footer>安全设计部 - 竞品分析 Agent V3.0 | 报告生成于 2026-06-04</footer>
+</div>
+
+<div id="imgModal" class="modal" onclick="closeModal()"><img id="modalImg" src=""></div>
+<script>
+function openModal(src) {
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    modal.style.display = 'flex';
+    modalImg.src = src;
+    document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+    const modal = document.getElementById('imgModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+document.addEventListener('keydown', (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
